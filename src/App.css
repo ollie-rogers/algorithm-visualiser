@@ -13,7 +13,8 @@
 }
 
 .redBar,
-.blueBar {
+.blueBar,
+.sortBar {
   width: 40px;
   min-width: 40px;
   color: white;
@@ -29,7 +30,13 @@
   background-color: royalblue;
 }
 
-.incrementButton {
+.sortBar {
+  background-color: pink;
+}
+
+.incrementButton,
+.generateButton,
+.sortButton {
   background-color: royalblue;
   color: white;
   border: none;

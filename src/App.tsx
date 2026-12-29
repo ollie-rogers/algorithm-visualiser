@@ -32,12 +32,41 @@ function generateNumbers(): number[] {
 }
 
 
+function wait(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+
 function App() {
+  const sortingSteps: number[][] = [
+    [5, 4, 3, 2, 1],
+    [4, 3, 2, 1, 5],
+    [3, 2, 1, 5, 4],
+    [2, 1, 5, 4, 3],
+    [1, 5, 4, 3, 2],
+    [5, 4, 3, 2, 1],
+    [4, 3, 2, 1, 5],
+    [3, 2, 1, 5, 4],
+    [2, 1, 5, 4, 3],
+    [1, 5, 4, 3, 2],
+    [5, 4, 3, 2, 1],
+    [4, 3, 2, 1, 5],
+    [3, 2, 1, 5, 4],
+    [2, 1, 5, 4, 3],
+    [1, 5, 4, 3, 2],
+    [5, 4, 3, 2, 1],
+    [4, 3, 2, 1, 5],
+    [3, 2, 1, 5, 4],
+    [2, 1, 5, 4, 3],
+    [1, 5, 4, 3, 2],
+  ]
+  const maxStep: number = sortingSteps.length;
+
   const [numbers, setNumbers] = useState<number[]>([]);
+  const [currentStep, setCurrentStep] = useState<number>(0);
 
   let largestNumberDisplay = null;
   let incrementAllButton = null;
-  let generateNumbersButton = null;
 
   function incrementButtonClick() {
     setNumbers(previousNumbers => incrementAll(previousNumbers));
@@ -45,6 +74,13 @@ function App() {
 
   function generateNumbersClick() {
     setNumbers(generateNumbers());
+  }
+
+  async function sortNumbers() {
+    for (let i = 0; i < maxStep - 1; i++) {
+      await wait(500);
+      setCurrentStep(currentStep => ++currentStep);
+    }
   }
 
   if (numbers.length > 0) {
@@ -84,6 +120,15 @@ function App() {
       </section>
       <section>
         {incrementAllButton}
+      </section>
+      <section>
+        <h2>Sorting Numbers</h2>
+        <div className="barContainer">
+          {sortingSteps[currentStep].map((x, index) => <div className="sortBar" key={index} style={{height: x*60}}>{x}</div>)}
+        </div>
+        <button className="sortButton" onClick={sortNumbers}>
+          Sort numbers
+        </button>
       </section>
     </>
   );
