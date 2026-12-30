@@ -20,5 +20,15 @@ dist-ssr
 *.suo
 *.ntvs*
 *.njsproj
-*.sln
 *.sw?
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Visual Studio user-specific files
+*.user
+.vs/
+
+# Test results
+TestResults/

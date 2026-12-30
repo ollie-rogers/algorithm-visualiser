@@ -1,0 +1,11 @@
+@AlgorithmVisualiser.Api_HostAddress = http://localhost:5176
+
+GET {{AlgorithmVisualiser.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{AlgorithmVisualiser.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
