@@ -26,6 +26,16 @@ public class SortingController: ControllerBase
     return Ok(sortingResponse);
   }
 
+  [HttpPost("insertion-sort")]
+  public ActionResult<SortingResponseDto> InsertionSortResponse([FromBody] List<int> initialNumbers)
+  {
+    SortingResult sortingResult = _sortingService.InsertionSort(initialNumbers);
+
+    SortingResponseDto sortingResponse = SortingResultToApiResponse(initialNumbers, sortingResult);
+
+    return Ok(sortingResponse);
+  }
+
   private SortingResponseDto SortingResultToApiResponse(List<int> initialNumbers, SortingResult sortingResult)
   {
     return new SortingResponseDto
